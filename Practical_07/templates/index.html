@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Static Files Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Static Files (CSS/JS/Images) Demo</h1>
+    <p>This page is styled using an external CSS file and has a button wired to JavaScript.</p>
+    <button id="clickBtn">Click me</button>
+    <p id="output"></p>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

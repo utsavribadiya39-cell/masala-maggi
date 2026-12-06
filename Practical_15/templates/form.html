@@ -1,0 +1,8 @@
+<h2>{{ title }}</h2>
+{% for message in get_flashed_messages() %}<p><b>{{ message }}</b></p>{% endfor %}
+<form method="post">
+    {{ form.hidden_tag() }}
+    <p>{{ form.username.label }} {{ form.username() }}</p>
+    <p>{{ form.password.label }} {{ form.password() }}</p>
+    {{ form.submit() }}
+</form>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>CRUD Operations</title></head>
+<body>
+    <h2>Users</h2>
+    <p><a href="{{ url_for('add_user') }}">Add sample user</a></p>
+    <table border="1" cellpadding="8">
+        <tr><th>ID</th><th>Username</th><th>Email</th><th>Actions</th></tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+                <a href="{{ url_for('update_user', id=user.id) }}">Update</a> |
+                <a href="{{ url_for('delete_user', id=user.id) }}">Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No records</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

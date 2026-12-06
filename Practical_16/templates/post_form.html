@@ -1,0 +1,7 @@
+<h2>{{ title }}</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <p>{{ form.title.label }}<br>{{ form.title(size=40) }}</p>
+    <p>{{ form.content.label }}<br>{{ form.content(rows=4, cols=45) }}</p>
+    {{ form.submit() }}
+</form>

@@ -1,0 +1,11 @@
+<h2>My Profile</h2>
+{% for message in get_flashed_messages() %}<p style="color:green"><b>{{ message }}</b></p>{% endfor %}
+<p>Username: {{ current_user.username }}<br>Email: {{ current_user.email or 'not set' }}</p>
+<h3>Edit Information</h3>
+<form method="post">
+    {{ form.hidden_tag() }}
+    <p>{{ form.username.label }} {{ form.username() }}</p>
+    <p>{{ form.email.label }} {{ form.email(size=30) }}</p>
+    {{ form.submit() }}
+</form>
+<a href="{{ url_for('logout') }}">Logout</a>
